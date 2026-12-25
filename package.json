@@ -1,0 +1,22 @@
+{
+  "name": "sample-shop-tests",
+  "version": "1.0.0",
+  "description": "Automated tests for a small Arabic and English shop, with a client-ready bug report.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "shop": "node shop/server.mjs",
+    "test": "playwright test",
+    "test:bugs": "node scripts/run-tests.mjs 1.0",
+    "report": "node scripts/report.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.8",
+    "typescript": "7.1.2"
+  }
+}

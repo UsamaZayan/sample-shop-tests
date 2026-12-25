@@ -1,0 +1,484 @@
+/* Left and right are written as start and end, so the layout turns around for Arabic. */
+:root {
+  --ink: #1d2733;
+  --soft: #5b6673;
+  --line: #dde2e7;
+  --brand: #0f4f4a;
+  --help: #d8452b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font: 17px/1.55 'Segoe UI', Tahoma, system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #f0a92e;
+  outline-offset: 2px;
+}
+
+/* Header and footer */
+header {
+  background: var(--brand);
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px max(20px, calc(50vw - 540px));
+}
+
+header a {
+  text-decoration: none;
+}
+
+header nav {
+  display: flex;
+  gap: 22px;
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.count {
+  background: #fff;
+  color: var(--brand);
+  border-radius: 99px;
+  padding: 1px 8px;
+  font-size: 14px;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+footer {
+  color: var(--soft);
+  border-top: 1px solid var(--line);
+  padding: 18px 20px 26px;
+  text-align: center;
+  font-size: 14px;
+}
+
+h1 {
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 20px;
+}
+
+/* Controls */
+button,
+.button {
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--brand);
+  border: 1px solid var(--brand);
+  border-radius: 10px;
+  padding: 10px 20px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button.quiet {
+  color: var(--brand);
+  background: #fff;
+  border-color: var(--line);
+  padding: 6px 14px;
+}
+
+button:disabled {
+  color: var(--soft);
+  background: #e8ebee;
+  border-color: #e8ebee;
+  cursor: not-allowed;
+}
+
+input,
+select {
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #aeb7c0;
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+
+[aria-invalid='true'] {
+  border-color: #b3261e;
+}
+
+.error {
+  color: #b3261e;
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+
+.price {
+  font-weight: 600;
+}
+
+.sold-out {
+  color: #b3261e;
+  font-weight: 600;
+}
+
+.empty {
+  font-size: 19px;
+  color: var(--soft);
+}
+
+.picture {
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+}
+
+.picture img {
+  width: 72%;
+  height: auto;
+}
+
+/* Home */
+.search {
+  display: flex;
+  gap: 10px;
+  max-width: 560px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 22px 0;
+}
+
+.filters nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filters nav a {
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 5px 16px;
+}
+
+.filters nav [aria-current] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+ul {
+  padding-inline-start: 22px;
+}
+
+.products,
+.lines,
+.orders {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 26px 20px;
+}
+
+.products a {
+  display: grid;
+  gap: 2px;
+  text-decoration: none;
+}
+
+.products .picture {
+  aspect-ratio: 1 / 0.86;
+  margin-bottom: 8px;
+}
+
+.products .name {
+  font-size: 18px;
+}
+
+/* Product */
+.product {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 36px;
+  align-items: center;
+}
+
+.product .picture {
+  aspect-ratio: 1 / 0.8;
+}
+
+.product .price {
+  font-size: 24px;
+  margin: 0;
+}
+
+/* Cart and checkout */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 40px;
+  align-items: start;
+}
+
+.lines li {
+  display: flex;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.lines .picture {
+  flex: 0 0 96px;
+  height: 96px;
+}
+
+.what {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.what p {
+  flex-basis: 100%;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin: 0;
+}
+
+.what .name {
+  font-size: 18px;
+}
+
+.what input[type='number'] {
+  width: 74px;
+  padding: 5px 10px;
+}
+
+.summary {
+  background: #f3f6f7;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 10px;
+}
+
+.code label,
+.code p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.applied {
+  color: #1c6b3c;
+  font-weight: 600;
+}
+
+dl {
+  margin: 18px 0;
+}
+
+dl:first-child {
+  margin-top: 0;
+}
+
+.code + dl {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+}
+
+dd {
+  margin: 0;
+}
+
+.saving {
+  color: #1c6b3c;
+}
+
+.total {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+}
+
+.total strong {
+  font-size: 24px;
+}
+
+.pay-bar .button {
+  display: block;
+  text-align: center;
+  margin-top: 14px;
+}
+
+.checkout {
+  display: grid;
+  gap: 16px;
+  max-width: 460px;
+}
+
+.checkout p {
+  margin: 0;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+}
+
+.checkout button {
+  justify-self: start;
+}
+
+.ordered + .total {
+  justify-content: start;
+  margin-bottom: 24px;
+}
+
+.orders li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  justify-content: space-between;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+
+/* Help button, at the start side of the page */
+.help {
+  position: fixed;
+  bottom: 14px;
+  inset-inline-start: 14px;
+  z-index: 2;
+  color: #fff;
+  background: var(--help);
+  border-radius: 99px;
+  padding: 11px 24px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.28);
+}
+
+.help.stays-left {
+  inset-inline-start: auto;
+  left: 14px;
+}
+
+/* Phones: one column, with the total and Checkout in a bar that stays at the bottom */
+@media (max-width: 760px) {
+  main {
+    padding-top: 22px;
+  }
+
+  footer {
+    padding-bottom: 80px; /* keeps the text above the Help button */
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .has-pay-bar {
+    padding-bottom: 60px;
+  }
+
+  .what input[type='number'] {
+    width: 60px;
+  }
+
+  .what button.quiet {
+    padding-inline: 10px;
+  }
+
+  .pay-bar {
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-top: 1px solid var(--line);
+    padding: 12px 14px;
+    padding-inline-start: 128px; /* room for the Help button */
+  }
+
+  .pay-bar .button {
+    margin: 0;
+  }
+
+  .pay-bar .total {
+    display: grid;
+    gap: 0;
+    font-size: 14px;
+  }
+
+  .pay-bar .total strong {
+    font-size: 18px;
+  }
+}

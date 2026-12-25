@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sample Shop test report</title>
+<meta name="claude:search" content="A sample software test report for a small Arabic and English online shop. It opens with the verdict, shows a grid of ten customer journeys tested in two languages on desktop and phone, then lists six bugs with screenshots, steps and likely causes. Also known as a QA report, bug report or test summary.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+Arabic:wght@400;600&family=Space+Grotesk:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--strip:light-dark(#1240e0,#1a3fc4);--bg:light-dark(#fff,#0a0d18);--zone:light-dark(#eef2ff,#121831);--panel:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#eef1fb);--soft:light-dark(#4a5268,#a9b2cc);--line:light-dark(#cfd7f2,#2a3357);--bad:#d3261a;--ok:light-dark(#1240e0,#9db4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,'Noto Sans Arabic','Segoe UI',system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding-block:clamp(28px,4vw,56px);padding-inline:max(16px,calc(50vw - 600px))}
+h1,h2,h3,.figure strong{font-family:'Space Grotesk','Noto Sans Arabic','Segoe UI',sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);margin-block:10px 16px}
+h2{font-size:clamp(26px,3vw,34px)}
+h3{font-size:clamp(21px,2.2vw,26px);line-height:1.2}
+p{margin:0}
+header{background:var(--strip);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px 56px;align-items:end}
+header p{max-width:62ch}
+.lead{font-size:18px}
+.note{border:1px solid rgb(255 255 255/.55);padding:14px 16px;font-size:14px}
+.result{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px 56px;align-items:stretch}
+.result h2{margin-bottom:18px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{font-weight:600;text-align:start}
+thead th{font-size:14px;padding:4px;text-align:center}
+tbody th{padding-block:9px;padding-inline-end:16px;border-top:1px solid var(--line)}
+tbody small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+td{border-top:1px solid var(--line);padding:3px;height:1px}
+.run{width:86px}
+.ok,td .bad{display:grid;place-items:center;height:100%;min-height:46px}
+.ok{background:var(--zone)}
+.ok::after{content:'';width:14px;height:7px;border:solid var(--ok);border-width:0 0 2.5px 2.5px;transform:translateY(-2px) rotate(-45deg)}
+.bad{background:var(--bad);color:#fff;font-weight:600;text-decoration:none}
+a.bad:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.figures{display:grid;align-content:space-between;gap:20px}
+.figure{border-top:3px solid var(--ink);padding-top:12px}
+.figure strong{display:block;font-size:44px}
+.bugs{background:var(--zone)}
+.bugs h2+p{margin-top:10px;max-width:66ch}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px;margin-top:24px}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,232px);gap:0 28px;align-content:start;background:var(--panel);border:1px solid var(--line);padding:clamp(18px,2.2vw,28px)}
+h3,.where{grid-column:1/-1}
+article>img{display:block;width:100%;height:auto;border:1px solid var(--line);margin-top:20px}
+h3 .bad{display:inline-grid;place-items:center;width:1.5em;height:1.5em;font-size:.8em;margin-inline-end:6px;vertical-align:.08em}
+.where{color:var(--soft);margin-top:8px}
+.where strong{color:var(--ink)}
+.impact{font-weight:600;font-size:18px;line-height:1.4;margin-top:14px}
+ol{margin:14px 0;padding-inline-start:22px}
+dl{margin:0;border-top:1px solid var(--line)}
+dt{font-weight:600;padding-top:10px}
+dd{margin:0}
+footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 56px}
+footer h2{font-size:21px;margin-bottom:8px}
+@media(max-width:860px){header,.result{grid-template-columns:minmax(0,1fr)}.figures{grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}.figure{font-size:14px;line-height:1.35}.figure strong{font-size:32px;margin-bottom:4px}}
+@media(max-width:560px){article{grid-template-columns:minmax(0,1fr)}article>img{max-width:280px;justify-self:center}.figures{gap:12px}.figure strong{font-size:23px;white-space:nowrap}tbody small{display:none}.run{width:58px}thead th{font-size:13px;padding:2px}tbody th{font-size:15px;padding-inline-end:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <p>Test report for Sample Shop, version 1.0 · 25 December 2026</p>
+    <h1>Fix 6 bugs before releasing version 1.0</h1>
+    <p class="lead">Customers shopping in Arabic on a phone can’t get past the cart. Version 1.1 fixes all 6 bugs and passed the same checks.</p>
+  </div>
+  <p class="note">This is a sample. The shop is a practice site and its bugs were planted on purpose. The results and screenshots come from real test runs.</p>
+</header>
+
+<section class="result">
+  <div>
+    <h2>What works and what doesn’t</h2>
+    <table>
+      <colgroup><col><col span="4" class="run"></colgroup>
+      <thead>
+        <tr><td rowspan="2" style="border:0"></td><th colspan="2" scope="colgroup">English</th><th colspan="2" scope="colgroup">Arabic</th></tr>
+        <tr><th scope="col">Desktop</th><th scope="col">Phone</th><th scope="col">Desktop</th><th scope="col">Phone</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Open a product<small>Names, prices and page direction are right in each language.</small></th><td><span class="ok" role="img" aria-label="Passed"></span></td><td><span class="ok" role="img" aria-label="Passed"></span></td><td><span class="ok" role="img" aria-label="Passed"></span></td><td><span class="ok" role="img" aria-label="Passed"></span></td></tr>
+        <tr><th scope="row">Search for a product<small>Search finds a product by its full name and the way people really type it.</small></th><td><span class="ok" role="img" aria-label="Passed"></span></td><td><span class="ok" role="img" aria-label="Passed"></span></td><td><a class="bad" href="#bug-6" aria-label="Failed, bug 6">6</a></td><td><a class="bad" href="#bug-6" aria-label="Failed, bug 6">6</a></td></tr>
+        <tr><th scope="row">Filter and sort<small>A category shows only its own products, and sorting puts the cheapest first.</small></th><td><span class="ok" role="img" aria-label="Passed"></span></td><td><span class="ok" role="img" aria-label="Passed"></span></td><td><span class="ok" role="img" aria-label="Passed"></span></td><td><span class="ok" role="img" aria-label="Passed"></span></td></tr>
+        <tr><th scope="row">Try to buy a sold-out product<small>A sold-out product says so and can’t reach the cart.</small></th><td><span class="ok" role="img" aria-label="Passed"></span></td><td><span class="ok" role="img" aria-label="Passed"></span></td><td><span class="ok" role="img" aria-label="Passed"></span></td><td><span class="ok" role="img" aria-label="Passed"></span></td></tr>
+        <tr><th scope="row">Change the cart<small>Totals and free delivery stay right as products are added, changed and removed.</small></th><td><span class="ok" role="img" aria-label="Passed"></span></td><td><span class="ok" role="img" aria-label="Passed"></span></td><td><span class="ok" role="img" aria-label="Passed"></span></td><td><span class="ok" role="img" aria-label="Passed"></span></td></tr>
+        <tr><th scope="row">Use a discount code<small>A code is taken off once, however often the cart changes.</small></th><td><a class="bad" href="#bug-3" aria-label="Failed, bug 3">3</a></td><td><a class="bad" href="#bug-3" aria-label="Failed, bug 3">3</a></td><td><a class="bad" href="#bug-3" aria-label="Failed, bug 3">3</a></td><td><a class="bad" href="#bug-3" aria-label="Failed, bug 3">3</a></td></tr>
+        <tr><th scope="row">Switch language with a full cart<small>The same page opens in the other language with the cart unchanged.</small></th><td><a class="bad" href="#bug-4" aria-label="Failed, bug 4">4</a></td><td><a class="bad" href="#bug-4" aria-label="Failed, bug 4">4</a></td><td><a class="bad" href="#bug-4" aria-label="Failed, bug 4">4</a></td><td><a class="bad" href="#bug-4" aria-label="Failed, bug 4">4</a></td></tr>
+        <tr><th scope="row">Buy as a guest<small>A customer can go from a product to a confirmed order without an account.</small></th><td><span class="ok" role="img" aria-label="Passed"></span></td><td><span class="ok" role="img" aria-label="Passed"></span></td><td><span class="ok" role="img" aria-label="Passed"></span></td><td><a class="bad" href="#bug-1" aria-label="Failed, bug 1">1</a></td></tr>
+        <tr><th scope="row">Fix mistakes in the checkout form<small>Each empty or wrong field says what to do, and a corrected form goes through.</small></th><td><span class="ok" role="img" aria-label="Passed"></span></td><td><span class="ok" role="img" aria-label="Passed"></span></td><td><a class="bad" href="#bug-5" aria-label="Failed, bug 5">5</a></td><td><a class="bad" href="#bug-5" aria-label="Failed, bug 5">5</a></td></tr>
+        <tr><th scope="row">Double-click Place order<small>An impatient double-click still creates one order.</small></th><td><a class="bad" href="#bug-2" aria-label="Failed, bug 2">2</a></td><td><a class="bad" href="#bug-2" aria-label="Failed, bug 2">2</a></td><td><a class="bad" href="#bug-2" aria-label="Failed, bug 2">2</a></td><td><a class="bad" href="#bug-2" aria-label="Failed, bug 2">2</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="figures">
+    <p class="figure"><strong>17 of 40</strong> checks failed. Red squares give the bug number.</p>
+    <p class="figure"><strong>3 of 6</strong> bugs appear only in Arabic.</p>
+    <p class="figure"><strong>21 sec</strong> to run every check again after a change.</p>
+  </div>
+</section>
+
+<section class="bugs">
+  <h2>Fix these in this order</h2>
+  <p>The most urgent bug comes first. Each screenshot was taken at the moment the test failed.</p>
+  <div class="list">
+  <article id="bug-1">
+    <h3><span class="bad">1</span> The Help button covers Checkout on Arabic phones</h3>
+    <p class="where"><strong>Critical</strong> · Arabic phone</p>
+    <div>
+      <p class="impact">Customers shopping in Arabic on a phone can’t get past the cart.</p>
+      <ol><li>Open the shop in Arabic on a phone.</li><li>Add any product to the cart.</li><li>Tap <bdi lang="ar">إتمام الشراء</bdi> (Checkout).</li></ol>
+      <dl>
+        <dt>Expected</dt><dd>The checkout form opens.</dd>
+        <dt>What happened</dt><dd>The Help button lies on top of Checkout and takes the tap.</dd>
+        <dt>Likely cause</dt><dd>Help is fixed to the left edge. In Arabic the page turns around, which puts Checkout on the left too.</dd>
+      </dl>
+    </div>
+    <img src="screenshots/buy.png"
+      alt="Arabic phone, at the moment the test failed: The Help button lies on top of Checkout and takes the tap." loading="lazy">
+  </article>
+  <article id="bug-2">
+    <h3><span class="bad">2</span> A double-click on “Place order” creates two orders</h3>
+    <p class="where"><strong>High</strong> · Both languages, desktop and phone</p>
+    <div>
+      <p class="impact">The customer is sent the same items twice, and asked to pay for both.</p>
+      <ol><li>Put a product in the cart and go to Checkout.</li><li>Fill in the form and double-click Place order.</li><li>Open Your orders.</li></ol>
+      <dl>
+        <dt>Expected</dt><dd>One order.</dd>
+        <dt>What happened</dt><dd>Two orders for the same items.</dd>
+        <dt>Likely cause</dt><dd>The server doesn’t notice that both requests come from the same form.</dd>
+      </dl>
+    </div>
+    <img src="screenshots/double-click.png"
+      alt="English phone, at the moment the test failed: Two orders for the same items." loading="lazy">
+  </article>
+  <article id="bug-3">
+    <h3><span class="bad">3</span> A discount code is taken off again each time the cart changes</h3>
+    <p class="where"><strong>High</strong> · Both languages, desktop and phone</p>
+    <div>
+      <p class="impact">A 10% code became 19% off after one change. This order loses $7.02.</p>
+      <ol><li>Add one Desk lamp ($39.00) to the cart.</li><li>Apply the code WELCOME10.</li><li>Change the quantity to 2.</li></ol>
+      <dl>
+        <dt>Expected</dt><dd>$7.80 off, for a total of $70.20.</dd>
+        <dt>What happened</dt><dd>$14.82 off, for a total of $63.18.</dd>
+        <dt>Likely cause</dt><dd>Each change takes 10% off the already discounted price, not the full price.</dd>
+      </dl>
+    </div>
+    <img src="screenshots/discount.png"
+      alt="English phone, at the moment the test failed: $14.82 off, for a total of $63.18." loading="lazy">
+  </article>
+  <article id="bug-4">
+    <h3><span class="bad">4</span> Switching language empties the cart</h3>
+    <p class="where"><strong>High</strong> · Both languages, desktop and phone</p>
+    <div>
+      <p class="impact">Customers who change language lose everything they picked.</p>
+      <ol><li>Add a product to the cart.</li><li>Switch to the other language at the top of the page.</li></ol>
+      <dl>
+        <dt>Expected</dt><dd>The same cart, in the other language.</dd>
+        <dt>What happened</dt><dd>An empty cart. The products come back only after switching back.</dd>
+        <dt>Likely cause</dt><dd>Each language keeps its own cart.</dd>
+      </dl>
+    </div>
+    <img src="screenshots/language.png"
+      alt="Arabic phone, at the moment the test failed: An empty cart. The products come back only after switching back." loading="lazy">
+  </article>
+  <article id="bug-5">
+    <h3><span class="bad">5</span> Phone numbers typed in Arabic digits are refused</h3>
+    <p class="where"><strong>High</strong> · Arabic desktop and Arabic phone</p>
+    <div>
+      <p class="impact">Customers whose keyboard types <bdi lang="ar">٠١٢٣</bdi> can’t place an order.</p>
+      <ol><li>Open the checkout form in Arabic.</li><li>Type the phone number as <bdi lang="ar">٢٠٢٥٥٥٠١٤٢</bdi>.</li><li>Fill in the rest and place the order.</li></ol>
+      <dl>
+        <dt>Expected</dt><dd>The number is accepted, the same as 2025550142.</dd>
+        <dt>What happened</dt><dd>The form asks for a number with 10 digits, although it has 10.</dd>
+        <dt>Likely cause</dt><dd>The check only accepts the digits 0 to 9.</dd>
+      </dl>
+    </div>
+    <img src="screenshots/form.png"
+      alt="Arabic phone, at the moment the test failed: The form asks for a number with 10 digits, although it has 10." loading="lazy">
+  </article>
+  <article id="bug-6">
+    <h3><span class="bad">6</span> Arabic search misses words typed without the hamza</h3>
+    <p class="where"><strong>Medium</strong> · Arabic desktop and Arabic phone</p>
+    <div>
+      <p class="impact">Customers are told a product doesn’t exist when it’s in stock.</p>
+      <ol><li>Open the shop in Arabic.</li><li>Search for <bdi lang="ar">ابريق</bdi>.</li></ol>
+      <dl>
+        <dt>Expected</dt><dd>The search finds <bdi lang="ar">إبريق شاي زجاجي</bdi> (Glass teapot).</dd>
+        <dt>What happened</dt><dd>The shop says no products match.</dd>
+        <dt>Likely cause</dt><dd>The search compares letters exactly, so <bdi lang="ar">ا</bdi> doesn’t match <bdi lang="ar">إ</bdi>.</dd>
+      </dl>
+    </div>
+    <img src="screenshots/search.png"
+      alt="Arabic phone, at the moment the test failed: The shop says no products match." loading="lazy">
+  </article>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <h2>What was covered</h2>
+    <p>10 customer journeys, each run in English and Arabic on a desktop screen and a phone-sized screen, in Chromium 153. The phone is emulated.</p>
+  </div>
+  <div>
+    <h2>What wasn’t</h2>
+    <p>Safari and iPhones, real devices, heavy traffic and security. The shop takes cash on delivery, so there were no card payments to test.</p>
+  </div>
+</footer>
+</body>
+</html>
