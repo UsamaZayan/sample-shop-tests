@@ -2,11 +2,11 @@
 
 Automated tests for a small online shop in Arabic and English, with the kind of report a client gets at the end.
 
-![The first page of the test report](report/preview.png)
+**[Read the full report](https://usamazayan.github.io/sample-shop-tests/report/)**
+
+[![The first page of the test report](report/preview.png)](https://usamazayan.github.io/sample-shop-tests/report/)
 
 The shop is a practice site made for this project. Version 1.0 has six bugs planted on purpose, and version 1.1 fixes them. The tests find all six bugs in version 1.0 and pass on version 1.1.
-
-To read the full report, download this project and open `report/index.html` in a browser.
 
 ## What the tests cover
 
